@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sku_out",
+  "position": {
+    "x": 640,
+    "y": 454,
+    "z": 12000,
+    "width": 624,
+    "height": 250,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sku_anomalies"
+                    }
+                  },
+                  "Property": "week_start"
+                }
+              },
+              "queryRef": "sku_anomalies.week_start",
+              "nativeQueryRef": "week_start",
+              "displayName": "Week"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sku_anomalies"
+                    }
+                  },
+                  "Property": "direction"
+                }
+              },
+              "queryRef": "sku_anomalies.direction",
+              "nativeQueryRef": "direction",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sku_anomalies"
+                    }
+                  },
+                  "Property": "expected_units"
+                }
+              },
+              "queryRef": "sku_anomalies.expected_units",
+              "nativeQueryRef": "expected_units",
+              "displayName": "Expected units"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sku_anomalies"
+                    }
+                  },
+                  "Property": "z"
+                }
+              },
+              "queryRef": "sku_anomalies.z",
+              "nativeQueryRef": "z",
+              "displayName": "Z-score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Weekly Outliers"
+                }
+              },
+              "queryRef": "_Measures.Weekly Outliers",
+              "nativeQueryRef": "Weekly Outliers"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weekly outliers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

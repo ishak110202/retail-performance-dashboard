@@ -1,0 +1,18 @@
+name: Weekly Excel report
+on:
+  schedule:
+    - cron: "30 2 * * 1"   # Mondays 08:00 IST
+  workflow_dispatch:
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python run_pipeline.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-report
+          path: reports/*.xlsx

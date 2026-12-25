@@ -1,0 +1,119 @@
+-- DAX measures in the RetailPerformance semantic model (table: _Measures)
+-- Reference copy: the live definitions are in RetailPerformance.SemanticModel/model.bim
+
+-- ==================== Sales
+
+-- Units x list price, before discounts and returns.
+Gross Sales = SUM ( fact_sales[gross_sales] )
+
+-- Discount given on sales lines.
+Discounts = SUM ( fact_sales[discount_amount] )
+
+-- Gross sales less discounts and returns.
+Net Sales = SUM ( fact_sales[net_sales] )
+
+-- Units on sales lines.
+Units Sold = SUM ( fact_sales[units] )
+
+-- Discounts as a share of gross sales.
+Discount % = DIVIDE ( [Discounts], [Gross Sales] )
+
+-- Returned units as a share of units sold.
+Return Rate % = DIVIDE ( SUM ( fact_sales[return_units] ), [Units Sold] )
+
+-- Same weeks last year (364 days back, so weekdays line up). Blank when last year is not fully covered.
+Net Sales LY =
+VAR FirstDay = MIN ( dim_date[date] )
+VAR LastDay = MAX ( dim_date[date] )
+VAR DataStart = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )
+RETURN
+    IF (
+        FirstDay - 364 >= DataStart,
+        CALCULATE (
+            [Net Sales],
+            FILTER ( ALL ( dim_date ), dim_date[date] >= FirstDay - 364 && dim_date[date] <= LastDay - 364 )
+        )
+    )
+
+-- Change against the same weeks last year.
+Net Sales YoY % = VAR LY = [Net Sales LY] RETURN IF ( NOT ISBLANK ( LY ), DIVIDE ( [Net Sales] - LY, LY ) )
+
+-- ==================== Sales execution
+
+-- Weekly store plan. Not split by product: ignores category and SKU filters.
+Target Net Sales = SUM ( fact_target[target_net_sales] )
+
+-- Net sales against plan, all products.
+Target Attainment % = DIVIDE ( CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_product ) ), [Target Net Sales] )
+
+-- Net sales less plan, all products.
+Variance to Target = CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_product ) ) - [Target Net Sales]
+
+-- Stores under 95% attainment in the period.
+Stores Below 95% of Target = COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [Target Attainment %] < 0.95 ) ) + 0
+
+-- ==================== Profitability
+
+-- Cost of units sold. Returned goods are written off, so their cost stays in.
+COGS = SUM ( fact_sales[cogs] )
+
+-- Net sales less cost of goods sold.
+Gross Profit = [Net Sales] - [COGS]
+
+-- Gross profit as a share of net sales.
+Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales] )
+
+-- Annualised gross profit per rupee held in stock.
+GMROI = DIVIDE ( [Gross Profit] * DIVIDE ( 364, [Days in Period] ), [Average Inventory Value] )
+
+-- ==================== Inventory
+
+-- Days in the current date selection.
+Days in Period = COUNTROWS ( dim_date )
+
+-- Stock at cost on the last weekly snapshot in the period. Never summed across weeks.
+Closing Inventory Value =
+VAR LastSnapshot = CALCULATE ( MAX ( fact_inventory[snapshot_date] ), REMOVEFILTERS ( dim_product ), REMOVEFILTERS ( dim_territory ) )
+RETURN
+    CALCULATE ( SUM ( fact_inventory[inventory_value] ), fact_inventory[snapshot_date] = LastSnapshot )
+
+-- Mean of the weekly snapshots, at cost.
+Average Inventory Value = AVERAGEX ( VALUES ( dim_date[week_start] ), CALCULATE ( SUM ( fact_inventory[inventory_value] ) ) )
+
+-- Days of sales held in stock: average inventory / daily COGS.
+Inventory Days = DIVIDE ( [Average Inventory Value] * [Days in Period], [COGS] )
+
+-- Annualised COGS / average inventory.
+Stock Turnover = DIVIDE ( [COGS] * DIVIDE ( 364, [Days in Period] ), [Average Inventory Value] )
+
+-- Share of SKU-territory days that ended with stock on hand.
+On-shelf Availability % = 1 - DIVIDE ( SUM ( fact_inventory[days_out_of_stock] ), COUNTROWS ( fact_inventory ) * 7 )
+
+-- ==================== SKU risk
+
+-- SKU-territory pairs in the latest snapshot.
+SKUs Tracked = COUNTROWS ( sku_risk )
+
+-- Pairs with any flag.
+Flagged SKUs = CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] <> "Healthy" ) ) + 0
+
+-- Out of stock, or will run out before the next delivery.
+Stockout SKUs = CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] IN { "Stockout", "Stockout risk" } ) ) + 0
+
+-- More than 90 days of cover.
+Overstock SKUs = CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] = "Overstock" ) ) + 0
+
+-- Recent demand shock, or unusual discount, margin or returns.
+Outlier SKUs = CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] = "Outlier" ) ) + 0
+
+-- Sales likely lost before restock, or cost of stock above 90 days of cover.
+Value at Risk = SUM ( sku_risk[value_at_risk] )
+
+-- Expected lost sales before the next delivery.
+Sales at Risk = CALCULATE ( [Value at Risk], KEEPFILTERS ( sku_risk[status] IN { "Stockout", "Stockout risk" } ) ) + 0
+
+-- Cost of units above 90 days of cover.
+Excess Stock Value = CALCULATE ( [Value at Risk], KEEPFILTERS ( sku_risk[status] = "Overstock" ) ) + 0
+
+-- SKU-weeks where units sold were far from expectation.
+Weekly Outliers = COUNTROWS ( sku_anomalies ) + 0

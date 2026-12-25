@@ -1,0 +1,6 @@
+check,planted,found,recall,note
+Open supply gaps,14,14,1.0,flagged stockout or stockout risk
+Over-buys,18,15,0.833,still above 90 days of cover
+Margin leaks,10,10,1.0,flagged by Isolation Forest
+Demand spikes,60,46,0.767,"52 SKU-weeks flagged, precision 88%"
+Demand drops,30,3,0.1,"4 SKU-weeks flagged, precision 75%"

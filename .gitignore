@@ -1,0 +1,6 @@
+__pycache__/
+*.duckdb
+*.duckdb.wal
+data/processed/sales_clean.csv
+reports/run_log.txt
+~$*.xlsx

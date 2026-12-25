@@ -1,0 +1,10 @@
+step,rows
+Raw rows read,162477
+Test rows removed,150
+Duplicate lines removed,2083
+Dates converted from DD/MM/YYYY,9663
+Store codes standardised,4814
+Missing prices filled from product master,1935
+Discounts rescaled from percent to fraction,581
+Unfixable rows rejected,0
+Clean rows loaded,160244

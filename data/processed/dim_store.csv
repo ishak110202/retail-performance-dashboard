@@ -1,0 +1,41 @@
+store_id,store_name,city,format,territory_id,territory_name
+ST001,Delhi 1,Delhi,High Street,T01,North
+ST002,Gurugram 1,Gurugram,High Street,T01,North
+ST003,Noida 1,Noida,Mall,T01,North
+ST004,Chandigarh 1,Chandigarh,High Street,T01,North
+ST005,Jaipur 1,Jaipur,Mall,T01,North
+ST006,Lucknow 1,Lucknow,Mall,T01,North
+ST007,Delhi 2,Delhi,High Street,T01,North
+ST008,Gurugram 2,Gurugram,Airport,T01,North
+ST009,Bengaluru 1,Bengaluru,Mall,T02,South
+ST010,Chennai 1,Chennai,Mall,T02,South
+ST011,Hyderabad 1,Hyderabad,Mall,T02,South
+ST012,Kochi 1,Kochi,Mall,T02,South
+ST013,Mysuru 1,Mysuru,Mall,T02,South
+ST014,Coimbatore 1,Coimbatore,Mall,T02,South
+ST015,Bengaluru 2,Bengaluru,High Street,T02,South
+ST016,Chennai 2,Chennai,Mall,T02,South
+ST017,Kolkata 1,Kolkata,High Street,T03,East
+ST018,Dhanbad 1,Dhanbad,Mall,T03,East
+ST019,Ranchi 1,Ranchi,Mall,T03,East
+ST020,Patna 1,Patna,Airport,T03,East
+ST021,Bhubaneswar 1,Bhubaneswar,High Street,T03,East
+ST022,Kolkata 2,Kolkata,Mall,T03,East
+ST023,Dhanbad 2,Dhanbad,Mall,T03,East
+ST024,Ranchi 2,Ranchi,High Street,T03,East
+ST025,Mumbai 1,Mumbai,High Street,T04,West
+ST026,Pune 1,Pune,High Street,T04,West
+ST027,Ahmedabad 1,Ahmedabad,Mall,T04,West
+ST028,Surat 1,Surat,Airport,T04,West
+ST029,Nashik 1,Nashik,Mall,T04,West
+ST030,Vadodara 1,Vadodara,Mall,T04,West
+ST031,Mumbai 2,Mumbai,High Street,T04,West
+ST032,Pune 2,Pune,Mall,T04,West
+ST033,Bhopal 1,Bhopal,Airport,T05,Central
+ST034,Indore 1,Indore,High Street,T05,Central
+ST035,Nagpur 1,Nagpur,High Street,T05,Central
+ST036,Raipur 1,Raipur,Airport,T05,Central
+ST037,Jabalpur 1,Jabalpur,High Street,T05,Central
+ST038,Bhopal 2,Bhopal,High Street,T05,Central
+ST039,Indore 2,Indore,Mall,T05,Central
+ST040,Nagpur 2,Nagpur,Mall,T05,Central

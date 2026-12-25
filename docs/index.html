@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail performance dashboard</title>
+<meta name="description" content="Sales execution, territory performance and SKU risk over 160K simulated retail sales lines.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b1638'/><path d='M7 22l6-7 5 4 7-10' fill='none' stroke='%23f2b8a0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <nav role="tablist" aria-label="Pages">
+        <button role="tab" id="tab-overview" aria-controls="overview">Overview</button>
+        <button role="tab" id="tab-stores" aria-controls="stores">Stores</button>
+        <button role="tab" id="tab-risk" aria-controls="risk">SKU risk</button>
+      </nav>
+      <button class="ghost" id="theme" type="button">Dark mode</button>
+    </div>
+    <h1>Retail performance</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</header>
+<div class="filters"><div class="wrap">
+  <div class="seg" role="group" aria-label="Period" id="f-weeks">
+    <button type="button" data-v="4">4 weeks</button><button type="button" data-v="13">13 weeks</button><button type="button" data-v="52">52 weeks</button><button type="button" data-v="77">All</button>
+  </div>
+  <select id="f-territory" aria-label="Territory"></select>
+  <select id="f-category" aria-label="Category"></select>
+  <button class="plain" id="reset" type="button">Reset filters</button>
+  <span class="range" id="range"></span>
+</div></div>
+
+<main class="wrap">
+<section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g21">
+    <article class="card"><h2>Weekly net sales</h2><div class="key" id="trend-key"></div><div class="chart" id="trend" style="height:310px"></div></article>
+    <article class="card"><h2>Act on these first</h2><p class="sub">Highest value at risk right now</p><ol class="act" id="act"></ol></article>
+  </div>
+  <div class="grid g21">
+    <article class="card"><div class="head"><h2>Territory by category</h2><div class="seg small" role="group" aria-label="Heatmap metric" id="f-metric"><button type="button" data-v="net">Sales</button><button type="button" data-v="yoy">YoY</button><button type="button" data-v="margin">Margin</button><button type="button" data-v="invdays">Inventory days</button></div></div><p class="sub">Select a cell to filter the page by both</p><div class="heat" id="heat"></div></article>
+    <article class="card"><h2>Against target</h2><p class="sub" id="target-sub">Net sales as a share of target, all categories</p><div class="chart" id="attain" style="height:262px"></div></article>
+  </div>
+</section>
+
+<section id="stores" role="tabpanel" aria-labelledby="tab-stores" hidden>
+  <div class="grid g12">
+    <article class="card"><h2>Store sales against target</h2><p class="sub">All categories. Select a store to see its weeks.</p><div class="chart" id="store-bars"></div></article>
+    <div class="stick">
+      <article class="card"><h2 id="store-name"></h2><p class="sub" id="store-sub"></p><div class="facts" id="store-facts"></div><div class="key"><span><i class="k-main"></i>Net sales</span><span><i class="k-target"></i>Target</span></div><div class="chart" id="store-trend" style="height:250px"></div></article>
+      <article class="card"><h2>By store format</h2><p class="sub">Net sales as a share of target</p><div class="chart" id="formats" style="height:120px"></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+  <p class="note">Based on the latest weekly stock count, so the period filter does not apply here.</p>
+  <div class="tiles" id="tiles" role="group" aria-label="Filter by status"></div>
+  <div class="grid g12r">
+    <article class="card"><h2>Value at risk by category</h2><div class="key" id="risk-key"></div><div class="chart" id="risk-cat" style="height:250px"></div></article>
+    <article class="card"><h2>How well detection works</h2><p class="sub">Problems planted in the simulated data, and how many were found</p><div class="chart" id="score" style="height:236px"></div></article>
+  </div>
+  <article class="card"><div class="head"><h2 id="table-title">Flagged SKUs</h2><div class="tools"><input type="search" id="search" placeholder="Search SKU or territory" aria-label="Search SKU or territory"><button class="plain" id="export" type="button">Download CSV</button></div></div>
+    <p class="sub">One row per SKU and territory. Select a row to see its history, or a heading to sort.</p>
+    <div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div></article>
+</section>
+</main>
+<footer class="wrap">
+  <details><summary>Metric definitions</summary><dl>
+    <dt>Net sales</dt><dd>Gross sales at list price, less discounts and returns.</dd>
+    <dt>Inventory days</dt><dd>Average stock at cost, divided by the daily cost of goods sold.</dd>
+    <dt>Stock turnover</dt><dd>Annualised cost of goods sold, divided by average stock at cost.</dd>
+    <dt>Availability</dt><dd>Share of SKU-territory days that ended with stock on hand.</dd>
+    <dt>Stockout</dt><dd>No stock left. Its value is the net sales likely lost before restock.</dd>
+    <dt>Stockout risk</dt><dd>Stock runs out before the next delivery. An overdue order counts as a full new lead time.</dd>
+    <dt>Overstock</dt><dd>More than 90 days of cover. Its value is the cost of the units above 90 days.</dd>
+    <dt>Outlier</dt><dd>A demand shock in the last 4 weeks, or unusual discounts, margin or returns over 13 weeks. No value is assigned.</dd>
+  </dl></details>
+  <p>All data is synthetic and describes no real company. Built with SQL, Python and D3.</p>
+</footer>
+
+<dialog id="drawer" aria-labelledby="d-name"><div class="dhead"><div><h2 id="d-name"></h2><p class="sub" id="d-sub"></p></div><button class="plain" id="d-close" type="button">Close</button></div>
+  <div class="facts" id="d-facts"></div>
+  <h3>Units sold per week</h3><p class="sub">Dots mark weeks flagged as outliers</p><div class="chart" id="d-units" style="height:190px"></div>
+  <h3>Units on hand at week close</h3><div class="chart" id="d-stock" style="height:170px"></div>
+</dialog>
+<div id="tip" role="status" hidden></div>
+<noscript><p class="wrap">This dashboard needs JavaScript.</p></noscript>
+<script src="vendor/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

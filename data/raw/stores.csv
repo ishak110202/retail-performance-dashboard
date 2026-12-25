@@ -1,0 +1,41 @@
+store_id,territory_id,city,format,store_name
+ST001,T01,Delhi,High Street,Delhi 1
+ST002,T01,Gurugram,High Street,Gurugram 1
+ST003,T01,Noida,Mall,Noida 1
+ST004,T01,Chandigarh,High Street,Chandigarh 1
+ST005,T01,Jaipur,Mall,Jaipur 1
+ST006,T01,Lucknow,Mall,Lucknow 1
+ST007,T01,Delhi,High Street,Delhi 2
+ST008,T01,Gurugram,Airport,Gurugram 2
+ST009,T02,Bengaluru,Mall,Bengaluru 1
+ST010,T02,Chennai,Mall,Chennai 1
+ST011,T02,Hyderabad,Mall,Hyderabad 1
+ST012,T02,Kochi,Mall,Kochi 1
+ST013,T02,Mysuru,Mall,Mysuru 1
+ST014,T02,Coimbatore,Mall,Coimbatore 1
+ST015,T02,Bengaluru,High Street,Bengaluru 2
+ST016,T02,Chennai,Mall,Chennai 2
+ST017,T03,Kolkata,High Street,Kolkata 1
+ST018,T03,Dhanbad,Mall,Dhanbad 1
+ST019,T03,Ranchi,Mall,Ranchi 1
+ST020,T03,Patna,Airport,Patna 1
+ST021,T03,Bhubaneswar,High Street,Bhubaneswar 1
+ST022,T03,Kolkata,Mall,Kolkata 2
+ST023,T03,Dhanbad,Mall,Dhanbad 2
+ST024,T03,Ranchi,High Street,Ranchi 2
+ST025,T04,Mumbai,High Street,Mumbai 1
+ST026,T04,Pune,High Street,Pune 1
+ST027,T04,Ahmedabad,Mall,Ahmedabad 1
+ST028,T04,Surat,Airport,Surat 1
+ST029,T04,Nashik,Mall,Nashik 1
+ST030,T04,Vadodara,Mall,Vadodara 1
+ST031,T04,Mumbai,High Street,Mumbai 2
+ST032,T04,Pune,Mall,Pune 2
+ST033,T05,Bhopal,Airport,Bhopal 1
+ST034,T05,Indore,High Street,Indore 1
+ST035,T05,Nagpur,High Street,Nagpur 1
+ST036,T05,Raipur,Airport,Raipur 1
+ST037,T05,Jabalpur,High Street,Jabalpur 1
+ST038,T05,Bhopal,High Street,Bhopal 2
+ST039,T05,Indore,Mall,Indore 2
+ST040,T05,Nagpur,Mall,Nagpur 2

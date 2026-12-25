@@ -1,0 +1,121 @@
+sku_id,sku_name,category,item_type,list_price,unit_cost,lead_time_days
+SKU0001,Rose Face Serum,Skincare,Face Serum,1229,542.09,14
+SKU0002,Vanilla Face Serum,Skincare,Face Serum,1159,519.19,21
+SKU0003,Citrus Face Serum,Skincare,Face Serum,1299,517.17,14
+SKU0004,Aloe Face Serum,Skincare,Face Serum,1209,538.12,14
+SKU0005,Rose Moisturiser,Skincare,Moisturiser,1279,516.67,14
+SKU0006,Vanilla Moisturiser,Skincare,Moisturiser,1199,526.68,14
+SKU0007,Citrus Moisturiser,Skincare,Moisturiser,1349,555.04,28
+SKU0008,Aloe Moisturiser,Skincare,Moisturiser,1379,601.75,7
+SKU0009,Rose Sunscreen,Skincare,Sunscreen,819,327.33,14
+SKU0010,Vanilla Sunscreen,Skincare,Sunscreen,919,411.24,10
+SKU0011,Citrus Sunscreen,Skincare,Sunscreen,869,363.42,7
+SKU0012,Aloe Sunscreen,Skincare,Sunscreen,829,347.0,10
+SKU0013,Rose Face Wash,Skincare,Face Wash,1109,487.47,14
+SKU0014,Vanilla Face Wash,Skincare,Face Wash,1089,478.66,21
+SKU0015,Citrus Face Wash,Skincare,Face Wash,1099,447.9,14
+SKU0016,Aloe Face Wash,Skincare,Face Wash,1049,422.07,7
+SKU0017,Rose Night Cream,Skincare,Night Cream,1289,556.93,21
+SKU0018,Vanilla Night Cream,Skincare,Night Cream,1249,529.63,7
+SKU0019,Citrus Night Cream,Skincare,Night Cream,1179,506.85,14
+SKU0020,Aloe Night Cream,Skincare,Night Cream,1269,552.75,14
+SKU0021,Rose Shampoo,Haircare,Shampoo,609,284.3,7
+SKU0022,Vanilla Shampoo,Haircare,Shampoo,599,276.03,10
+SKU0023,Citrus Shampoo,Haircare,Shampoo,639,295.3,7
+SKU0024,Aloe Shampoo,Haircare,Shampoo,589,274.55,14
+SKU0025,Rose Conditioner,Haircare,Conditioner,639,313.78,10
+SKU0026,Vanilla Conditioner,Haircare,Conditioner,639,292.42,7
+SKU0027,Citrus Conditioner,Haircare,Conditioner,569,281.62,14
+SKU0028,Aloe Conditioner,Haircare,Conditioner,579,277.96,7
+SKU0029,Rose Hair Oil,Haircare,Hair Oil,699,329.93,10
+SKU0030,Vanilla Hair Oil,Haircare,Hair Oil,719,338.44,7
+SKU0031,Citrus Hair Oil,Haircare,Hair Oil,659,336.78,28
+SKU0032,Aloe Hair Oil,Haircare,Hair Oil,719,333.81,28
+SKU0033,Rose Hair Mask,Haircare,Hair Mask,779,371.27,10
+SKU0034,Vanilla Hair Mask,Haircare,Hair Mask,709,359.5,14
+SKU0035,Citrus Hair Mask,Haircare,Hair Mask,719,335.74,14
+SKU0036,Aloe Hair Mask,Haircare,Hair Mask,719,362.35,21
+SKU0037,Rose Hair Serum,Haircare,Hair Serum,709,346.39,14
+SKU0038,Vanilla Hair Serum,Haircare,Hair Serum,729,329.56,10
+SKU0039,Citrus Hair Serum,Haircare,Hair Serum,659,316.05,10
+SKU0040,Aloe Hair Serum,Haircare,Hair Serum,679,307.82,14
+SKU0041,Rose Eau de Parfum,Fragrance,Eau de Parfum,1079,414.67,10
+SKU0042,Vanilla Eau de Parfum,Fragrance,Eau de Parfum,1019,361.35,28
+SKU0043,Citrus Eau de Parfum,Fragrance,Eau de Parfum,1009,398.6,7
+SKU0044,Aloe Eau de Parfum,Fragrance,Eau de Parfum,1009,382.92,28
+SKU0045,Rose Body Mist,Fragrance,Body Mist,1959,720.13,10
+SKU0046,Vanilla Body Mist,Fragrance,Body Mist,1979,745.59,7
+SKU0047,Citrus Body Mist,Fragrance,Body Mist,2069,829.83,7
+SKU0048,Aloe Body Mist,Fragrance,Body Mist,1989,714.4,14
+SKU0049,Rose Eau de Toilette,Fragrance,Eau de Toilette,1309,513.23,21
+SKU0050,Vanilla Eau de Toilette,Fragrance,Eau de Toilette,1189,478.13,10
+SKU0051,Citrus Eau de Toilette,Fragrance,Eau de Toilette,1179,451.46,10
+SKU0052,Aloe Eau de Toilette,Fragrance,Eau de Toilette,1339,530.78,10
+SKU0053,Rose Roll-On,Fragrance,Roll-On,2789,1062.05,10
+SKU0054,Vanilla Roll-On,Fragrance,Roll-On,3089,1118.7,7
+SKU0055,Citrus Roll-On,Fragrance,Roll-On,2859,1161.31,21
+SKU0056,Aloe Roll-On,Fragrance,Roll-On,2999,1201.97,21
+SKU0057,Rose Gift Set,Fragrance,Gift Set,1789,705.71,14
+SKU0058,Vanilla Gift Set,Fragrance,Gift Set,1809,648.39,14
+SKU0059,Citrus Gift Set,Fragrance,Gift Set,1769,713.33,10
+SKU0060,Aloe Gift Set,Fragrance,Gift Set,1729,687.48,7
+SKU0061,Rose Lipstick,Makeup,Lipstick,489,205.86,7
+SKU0062,Vanilla Lipstick,Makeup,Lipstick,459,190.73,28
+SKU0063,Citrus Lipstick,Makeup,Lipstick,479,182.05,7
+SKU0064,Aloe Lipstick,Makeup,Lipstick,459,174.14,14
+SKU0065,Rose Foundation,Makeup,Foundation,419,172.16,14
+SKU0066,Vanilla Foundation,Makeup,Foundation,399,166.4,14
+SKU0067,Citrus Foundation,Makeup,Foundation,439,166.53,7
+SKU0068,Aloe Foundation,Makeup,Foundation,449,177.02,10
+SKU0069,Rose Kajal,Makeup,Kajal,809,344.24,10
+SKU0070,Vanilla Kajal,Makeup,Kajal,839,313.28,14
+SKU0071,Citrus Kajal,Makeup,Kajal,799,301.97,7
+SKU0072,Aloe Kajal,Makeup,Kajal,779,331.94,14
+SKU0073,Rose Mascara,Makeup,Mascara,1289,513.25,21
+SKU0074,Vanilla Mascara,Makeup,Mascara,1139,430.67,21
+SKU0075,Citrus Mascara,Makeup,Mascara,1289,496.3,14
+SKU0076,Aloe Mascara,Makeup,Mascara,1249,525.32,14
+SKU0077,Rose Blush,Makeup,Blush,699,276.7,14
+SKU0078,Vanilla Blush,Makeup,Blush,749,297.67,10
+SKU0079,Citrus Blush,Makeup,Blush,679,280.95,21
+SKU0080,Aloe Blush,Makeup,Blush,669,251.36,14
+SKU0081,Rose Body Lotion,Bath & Body,Body Lotion,299,145.53,7
+SKU0082,Vanilla Body Lotion,Bath & Body,Body Lotion,309,147.27,10
+SKU0083,Citrus Body Lotion,Bath & Body,Body Lotion,269,127.26,7
+SKU0084,Aloe Body Lotion,Bath & Body,Body Lotion,269,128.37,7
+SKU0085,Rose Shower Gel,Bath & Body,Shower Gel,569,280.26,10
+SKU0086,Vanilla Shower Gel,Bath & Body,Shower Gel,549,288.91,21
+SKU0087,Citrus Shower Gel,Bath & Body,Shower Gel,509,243.15,10
+SKU0088,Aloe Shower Gel,Bath & Body,Shower Gel,529,267.14,10
+SKU0089,Rose Body Scrub,Bath & Body,Body Scrub,219,109.86,7
+SKU0090,Vanilla Body Scrub,Bath & Body,Body Scrub,239,112.0,28
+SKU0091,Citrus Body Scrub,Bath & Body,Body Scrub,209,109.53,28
+SKU0092,Aloe Body Scrub,Bath & Body,Body Scrub,249,129.76,21
+SKU0093,Rose Hand Cream,Bath & Body,Hand Cream,609,288.92,14
+SKU0094,Vanilla Hand Cream,Bath & Body,Hand Cream,589,309.24,14
+SKU0095,Citrus Hand Cream,Bath & Body,Hand Cream,569,290.06,10
+SKU0096,Aloe Hand Cream,Bath & Body,Hand Cream,549,273.65,10
+SKU0097,Rose Bath Salts,Bath & Body,Bath Salts,329,161.42,10
+SKU0098,Vanilla Bath Salts,Bath & Body,Bath Salts,329,168.78,10
+SKU0099,Citrus Bath Salts,Bath & Body,Bath Salts,359,189.96,14
+SKU0100,Aloe Bath Salts,Bath & Body,Bath Salts,329,165.32,21
+SKU0101,Rose Deodorant,Personal Care,Deodorant,399,220.46,14
+SKU0102,Vanilla Deodorant,Personal Care,Deodorant,359,203.94,10
+SKU0103,Citrus Deodorant,Personal Care,Deodorant,389,224.75,7
+SKU0104,Aloe Deodorant,Personal Care,Deodorant,379,196.63,14
+SKU0105,Rose Face Wipes,Personal Care,Face Wipes,189,98.67,28
+SKU0106,Vanilla Face Wipes,Personal Care,Face Wipes,189,105.31,21
+SKU0107,Citrus Face Wipes,Personal Care,Face Wipes,189,110.44,10
+SKU0108,Aloe Face Wipes,Personal Care,Face Wipes,179,92.87,14
+SKU0109,Rose Lip Balm,Personal Care,Lip Balm,209,116.12,14
+SKU0110,Vanilla Lip Balm,Personal Care,Lip Balm,209,119.2,21
+SKU0111,Citrus Lip Balm,Personal Care,Lip Balm,209,116.55,28
+SKU0112,Aloe Lip Balm,Personal Care,Lip Balm,199,103.58,7
+SKU0113,Rose Talc,Personal Care,Talc,369,210.74,14
+SKU0114,Vanilla Talc,Personal Care,Talc,369,214.27,21
+SKU0115,Citrus Talc,Personal Care,Talc,369,199.09,10
+SKU0116,Aloe Talc,Personal Care,Talc,359,187.71,28
+SKU0117,Rose Hand Wash,Personal Care,Hand Wash,299,169.74,14
+SKU0118,Vanilla Hand Wash,Personal Care,Hand Wash,319,182.34,14
+SKU0119,Citrus Hand Wash,Personal Care,Hand Wash,299,175.65,14
+SKU0120,Aloe Hand Wash,Personal Care,Hand Wash,319,166.08,21

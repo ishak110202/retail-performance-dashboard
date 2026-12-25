@@ -1,0 +1,1213 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-IN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "dim_territory",
+        "lineageTag": "eb744df3-179b-5d01-8a0d-01be1211825d",
+        "columns": [
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "0e0a6e9e-2d2a-5e45-b363-aedafc73ca5d",
+            "isHidden": true
+          },
+          {
+            "name": "territory_name",
+            "dataType": "string",
+            "sourceColumn": "territory_name",
+            "summarizeBy": "none",
+            "lineageTag": "3aec22f2-54d3-5ff9-ab23-dbd2db1e1b7d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_territory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"dim_territory.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"territory_id\", type text}, {\"territory_name\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_store",
+        "lineageTag": "298627a6-1e60-5129-86f0-1438cc2653c2",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "8da65768-68a6-5053-9a05-00e8065149c0",
+            "isHidden": true
+          },
+          {
+            "name": "store_name",
+            "dataType": "string",
+            "sourceColumn": "store_name",
+            "summarizeBy": "none",
+            "lineageTag": "a0064555-62ca-5d34-8e68-05800d452f66"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "65f54756-f64e-52c8-9007-3ed0eda9692b",
+            "dataCategory": "City"
+          },
+          {
+            "name": "format",
+            "dataType": "string",
+            "sourceColumn": "format",
+            "summarizeBy": "none",
+            "lineageTag": "6dd9ff1c-7353-53e4-918b-ca42094aa84e"
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "608d4334-02ed-5764-b27a-cf382cd77e94",
+            "isHidden": true
+          },
+          {
+            "name": "territory_name",
+            "dataType": "string",
+            "sourceColumn": "territory_name",
+            "summarizeBy": "none",
+            "lineageTag": "94944b45-9290-5875-8719-9c415bfb1f25",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_store",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"dim_store.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"store_id\", type text}, {\"store_name\", type text}, {\"city\", type text}, {\"format\", type text}, {\"territory_id\", type text}, {\"territory_name\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "cfa9a176-8a78-5de4-84b5-43e5dbb885cf",
+        "columns": [
+          {
+            "name": "sku_id",
+            "dataType": "string",
+            "sourceColumn": "sku_id",
+            "summarizeBy": "none",
+            "lineageTag": "114b2e69-41eb-5c96-918f-359ca1e214ac"
+          },
+          {
+            "name": "sku_name",
+            "dataType": "string",
+            "sourceColumn": "sku_name",
+            "summarizeBy": "none",
+            "lineageTag": "a2f579ec-9e0d-5978-bd86-d125f49f159d"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "538fee42-fc3c-5da7-9157-97bcfe7cfec7"
+          },
+          {
+            "name": "item_type",
+            "dataType": "string",
+            "sourceColumn": "item_type",
+            "summarizeBy": "none",
+            "lineageTag": "b89ba267-bb57-5876-9cfa-2753a0bed95b"
+          },
+          {
+            "name": "list_price",
+            "dataType": "double",
+            "sourceColumn": "list_price",
+            "summarizeBy": "none",
+            "lineageTag": "8685626f-e990-592c-90c4-7173cbf8a1ec",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none",
+            "lineageTag": "caf45a8c-5214-5cd7-9eb5-f15005d2fa4a",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "lead_time_days",
+            "dataType": "int64",
+            "sourceColumn": "lead_time_days",
+            "summarizeBy": "none",
+            "lineageTag": "28fe5aa4-56a3-5907-9f79-0d099a2019ec",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"dim_product.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"sku_id\", type text}, {\"sku_name\", type text}, {\"category\", type text}, {\"item_type\", type text}, {\"list_price\", type number}, {\"unit_cost\", type number}, {\"lead_time_days\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "lineageTag": "4dcfdd81-2a3d-5efb-bdf6-1fe5d302bdca",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "lineageTag": "920112e7-d91d-58be-affc-c9f82af21220",
+            "isKey": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "week_start",
+            "dataType": "dateTime",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none",
+            "lineageTag": "ce4441c8-53e4-5880-980e-3e4368e51c29",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none",
+            "lineageTag": "9f447a79-dabb-58fe-bdac-e8877b5c7c33",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "month_label",
+            "dataType": "string",
+            "sourceColumn": "month_label",
+            "summarizeBy": "none",
+            "lineageTag": "29a1371e-599f-5b6d-a654-4b896f9087d5",
+            "sortByColumn": "month_start"
+          },
+          {
+            "name": "quarter_label",
+            "dataType": "string",
+            "sourceColumn": "quarter_label",
+            "summarizeBy": "none",
+            "lineageTag": "adc8c840-d507-538a-8a1c-07c13e4558c8"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "8864ad53-fb6c-5ef3-871a-f5fad04007b7",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"dim_date.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"date\", type date}, {\"week_start\", type date}, {\"month_start\", type date}, {\"month_label\", type text}, {\"quarter_label\", type text}, {\"year\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "fact_sales",
+        "lineageTag": "6365eaff-eb17-5519-a080-1bcfaa995201",
+        "columns": [
+          {
+            "name": "line_id",
+            "dataType": "string",
+            "sourceColumn": "line_id",
+            "summarizeBy": "none",
+            "lineageTag": "384771ef-4e14-5ec3-8a58-9aa1a2ab3a35",
+            "isHidden": true
+          },
+          {
+            "name": "order_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "lineageTag": "dc7515b1-27eb-5eea-a7bb-9341a6cef97f",
+            "isHidden": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "00898ced-563b-58c8-a36b-f0ece2e7cf8d",
+            "isHidden": true
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "52e4b650-1bbb-5e50-a795-d262a094078e",
+            "isHidden": true
+          },
+          {
+            "name": "sku_id",
+            "dataType": "string",
+            "sourceColumn": "sku_id",
+            "summarizeBy": "none",
+            "lineageTag": "0fd7870e-853e-5d3c-a5f5-f5b706e13167",
+            "isHidden": true
+          },
+          {
+            "name": "line_type",
+            "dataType": "string",
+            "sourceColumn": "line_type",
+            "summarizeBy": "none",
+            "lineageTag": "4b4d6b7c-18b2-51b6-bd66-bf5036d8896f"
+          },
+          {
+            "name": "units",
+            "dataType": "int64",
+            "sourceColumn": "units",
+            "summarizeBy": "none",
+            "lineageTag": "92125745-4f01-5261-bc7c-c71b9987100b",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "return_units",
+            "dataType": "int64",
+            "sourceColumn": "return_units",
+            "summarizeBy": "none",
+            "lineageTag": "ba15a8f2-f719-5197-9676-7bf3d078e122",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "gross_sales",
+            "dataType": "double",
+            "sourceColumn": "gross_sales",
+            "summarizeBy": "none",
+            "lineageTag": "b3b88697-4bed-5341-8841-2b2775d2deb5",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "double",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "none",
+            "lineageTag": "25d53f47-684f-513b-86bf-9c3a46bf0d92",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "returns_amount",
+            "dataType": "double",
+            "sourceColumn": "returns_amount",
+            "summarizeBy": "none",
+            "lineageTag": "9c54991a-a8fb-5411-8b33-42fce5314e52",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "net_sales",
+            "dataType": "double",
+            "sourceColumn": "net_sales",
+            "summarizeBy": "none",
+            "lineageTag": "b531dd0e-9ad3-5997-9e21-8eedd1342b83",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "cogs",
+            "dataType": "double",
+            "sourceColumn": "cogs",
+            "summarizeBy": "none",
+            "lineageTag": "00aa5908-52d9-5257-bf8a-7ebc39a6d29c",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "gross_profit",
+            "dataType": "double",
+            "sourceColumn": "gross_profit",
+            "summarizeBy": "none",
+            "lineageTag": "e132009b-4933-5f68-bd46-2f78ef8baddb",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"fact_sales.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"line_id\", type text}, {\"order_date\", type date}, {\"store_id\", type text}, {\"territory_id\", type text}, {\"sku_id\", type text}, {\"line_type\", type text}, {\"units\", Int64.Type}, {\"return_units\", Int64.Type}, {\"gross_sales\", type number}, {\"discount_amount\", type number}, {\"returns_amount\", type number}, {\"net_sales\", type number}, {\"cogs\", type number}, {\"gross_profit\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_inventory",
+        "lineageTag": "a213339c-d34c-5bed-9796-3c8f9af96422",
+        "columns": [
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "lineageTag": "973fbc03-3ce3-5d53-9e69-4b3ad8301623",
+            "isHidden": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "sku_id",
+            "dataType": "string",
+            "sourceColumn": "sku_id",
+            "summarizeBy": "none",
+            "lineageTag": "9eff9596-2ed2-53b3-a6ab-251985b2ffab",
+            "isHidden": true
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "a8856872-3301-5bd6-80f3-9f840399bb7b",
+            "isHidden": true
+          },
+          {
+            "name": "on_hand_units",
+            "dataType": "int64",
+            "sourceColumn": "on_hand_units",
+            "summarizeBy": "none",
+            "lineageTag": "012a4a77-a7f1-56bc-b9d0-13209df4ab78",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "received_units",
+            "dataType": "int64",
+            "sourceColumn": "received_units",
+            "summarizeBy": "none",
+            "lineageTag": "a8774034-00f5-5ae6-a254-9c2327c16fdd",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "on_order_units",
+            "dataType": "int64",
+            "sourceColumn": "on_order_units",
+            "summarizeBy": "none",
+            "lineageTag": "cd401f52-fe95-5477-b3dd-e7c546cef0a1",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "next_eta",
+            "dataType": "dateTime",
+            "sourceColumn": "next_eta",
+            "summarizeBy": "none",
+            "lineageTag": "912663c1-8989-595e-8cbf-891971229282",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "days_out_of_stock",
+            "dataType": "int64",
+            "sourceColumn": "days_out_of_stock",
+            "summarizeBy": "none",
+            "lineageTag": "bafd90cb-3000-5d2c-b383-b1e0cc646fd2",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "inventory_value",
+            "dataType": "double",
+            "sourceColumn": "inventory_value",
+            "summarizeBy": "none",
+            "lineageTag": "d781ce1e-c9fc-5156-8fed-ca1ee0085d02",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_inventory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"fact_inventory.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"snapshot_date\", type date}, {\"sku_id\", type text}, {\"territory_id\", type text}, {\"on_hand_units\", Int64.Type}, {\"received_units\", Int64.Type}, {\"on_order_units\", Int64.Type}, {\"next_eta\", type date}, {\"days_out_of_stock\", Int64.Type}, {\"inventory_value\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_target",
+        "lineageTag": "851d6bdc-aac9-5568-92df-51bbcd39d8a7",
+        "columns": [
+          {
+            "name": "week_start",
+            "dataType": "dateTime",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none",
+            "lineageTag": "525587bb-5ae0-5daf-8ce5-036e50715c88",
+            "isHidden": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "7c7aa177-3d6f-51b4-a0e6-6f417b89089b",
+            "isHidden": true
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "f32d4256-0b82-5c41-945a-0ce59f344c9b",
+            "isHidden": true
+          },
+          {
+            "name": "target_net_sales",
+            "dataType": "double",
+            "sourceColumn": "target_net_sales",
+            "summarizeBy": "none",
+            "lineageTag": "89402fc8-e4de-5cdc-967f-230a80ffad2b",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_target",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"fact_target.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"week_start\", type date}, {\"store_id\", type text}, {\"territory_id\", type text}, {\"target_net_sales\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "sku_risk",
+        "lineageTag": "d7b3ced6-4070-550c-af55-f3c94976ab7c",
+        "columns": [
+          {
+            "name": "snapshot_date",
+            "dataType": "dateTime",
+            "sourceColumn": "snapshot_date",
+            "summarizeBy": "none",
+            "lineageTag": "6a24ae35-14fe-58d8-83be-459ea2cd6e3c",
+            "isHidden": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "sku_id",
+            "dataType": "string",
+            "sourceColumn": "sku_id",
+            "summarizeBy": "none",
+            "lineageTag": "5f343132-8bba-5804-975a-61c02a0aa361",
+            "isHidden": true
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "073552a8-46b8-5515-9da3-3c0b55d4ec20",
+            "isHidden": true
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "ab287bfa-e1eb-5f38-8a66-8d61fb32a9fe"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none",
+            "lineageTag": "84f9abb5-3c81-5888-96b4-83878f638c32"
+          },
+          {
+            "name": "value_at_risk",
+            "dataType": "double",
+            "sourceColumn": "value_at_risk",
+            "summarizeBy": "none",
+            "lineageTag": "c4cc9dd9-8403-5567-bed2-189fb896aacd",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "on_hand_units",
+            "dataType": "int64",
+            "sourceColumn": "on_hand_units",
+            "summarizeBy": "none",
+            "lineageTag": "7b3e864d-6184-5731-a7f8-ee3d3cb20b82",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "on_order_units",
+            "dataType": "int64",
+            "sourceColumn": "on_order_units",
+            "summarizeBy": "none",
+            "lineageTag": "f1441c90-9c92-5ccd-ab8b-b4c742ab37eb",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "daily_units",
+            "dataType": "double",
+            "sourceColumn": "daily_units",
+            "summarizeBy": "none",
+            "lineageTag": "9346c310-8647-599d-9716-32fa1e5597da",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "days_of_cover",
+            "dataType": "double",
+            "sourceColumn": "days_of_cover",
+            "summarizeBy": "none",
+            "lineageTag": "5a0df583-f1d2-5579-9a18-b7fd7b0b22f5",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "days_to_stock",
+            "dataType": "int64",
+            "sourceColumn": "days_to_stock",
+            "summarizeBy": "none",
+            "lineageTag": "4e46e08b-6760-5c6f-9805-5ad2c171fb0f",
+            "formatString": "#,0"
+          },
+          {
+            "name": "lead_time_days",
+            "dataType": "int64",
+            "sourceColumn": "lead_time_days",
+            "summarizeBy": "none",
+            "lineageTag": "e2879af3-c25b-5777-836c-49499853c193",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "inventory_value",
+            "dataType": "double",
+            "sourceColumn": "inventory_value",
+            "summarizeBy": "none",
+            "lineageTag": "970c6778-2dbe-5ecd-9a24-91b3e9c2eae1",
+            "isHidden": true,
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "discount_rate",
+            "dataType": "double",
+            "sourceColumn": "discount_rate",
+            "summarizeBy": "none",
+            "lineageTag": "b60977d4-a554-5d56-8088-3b235b6aa424",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "margin",
+            "dataType": "double",
+            "sourceColumn": "margin",
+            "summarizeBy": "none",
+            "lineageTag": "cc7422e8-51f1-59d5-a455-aadf7d3cbb18",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sku_risk",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"sku_risk.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"snapshot_date\", type date}, {\"sku_id\", type text}, {\"territory_id\", type text}, {\"status\", type text}, {\"reason\", type text}, {\"value_at_risk\", type number}, {\"on_hand_units\", Int64.Type}, {\"on_order_units\", Int64.Type}, {\"daily_units\", type number}, {\"days_of_cover\", type number}, {\"days_to_stock\", Int64.Type}, {\"lead_time_days\", Int64.Type}, {\"inventory_value\", type number}, {\"discount_rate\", type number}, {\"margin\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "sku_anomalies",
+        "lineageTag": "fc1b65cf-ec6d-5a4a-bf07-6532f6730525",
+        "columns": [
+          {
+            "name": "week_start",
+            "dataType": "dateTime",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none",
+            "lineageTag": "0493642f-aab6-539a-ab41-2cb328e83314",
+            "isHidden": true,
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "sku_id",
+            "dataType": "string",
+            "sourceColumn": "sku_id",
+            "summarizeBy": "none",
+            "lineageTag": "12229881-f8d6-5421-bbcd-48fe2f81b560",
+            "isHidden": true
+          },
+          {
+            "name": "territory_id",
+            "dataType": "string",
+            "sourceColumn": "territory_id",
+            "summarizeBy": "none",
+            "lineageTag": "85c74058-4172-5648-9da8-4891a0b6ec3a",
+            "isHidden": true
+          },
+          {
+            "name": "units",
+            "dataType": "int64",
+            "sourceColumn": "units",
+            "summarizeBy": "none",
+            "lineageTag": "d1b03367-106c-59ed-9c41-13e7502a539a",
+            "isHidden": true,
+            "formatString": "#,0"
+          },
+          {
+            "name": "expected_units",
+            "dataType": "double",
+            "sourceColumn": "expected_units",
+            "summarizeBy": "none",
+            "lineageTag": "cc57329f-19dd-59ba-b219-498de05ae250",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "z",
+            "dataType": "double",
+            "sourceColumn": "z",
+            "summarizeBy": "none",
+            "lineageTag": "8111b185-261f-5e3a-80ba-6694c4ec5fb1",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "direction",
+            "dataType": "string",
+            "sourceColumn": "direction",
+            "summarizeBy": "none",
+            "lineageTag": "3eec2efa-951d-545d-914f-97db38dd805f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sku_anomalies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"sku_anomalies.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"week_start\", type date}, {\"sku_id\", type text}, {\"territory_id\", type text}, {\"units\", Int64.Type}, {\"expected_units\", type number}, {\"z\", type number}, {\"direction\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "370a6f7d-1b0c-5b69-9ba3-c18a129f872e",
+        "columns": [
+          {
+            "name": "Placeholder",
+            "dataType": "string",
+            "sourceColumn": "Placeholder",
+            "isHidden": true,
+            "summarizeBy": "none",
+            "lineageTag": "33697c35-eec5-59bc-987a-6a7233d604c2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Placeholder = text], {})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Sales",
+            "expression": "SUM ( fact_sales[gross_sales] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales",
+            "description": "Units x list price, before discounts and returns.",
+            "lineageTag": "1cd4106f-beac-544f-837f-95efe24ebe7c"
+          },
+          {
+            "name": "Discounts",
+            "expression": "SUM ( fact_sales[discount_amount] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales",
+            "description": "Discount given on sales lines.",
+            "lineageTag": "f3351a64-062c-53c5-990b-6d5cc83eebb6"
+          },
+          {
+            "name": "Net Sales",
+            "expression": "SUM ( fact_sales[net_sales] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales",
+            "description": "Gross sales less discounts and returns.",
+            "lineageTag": "a5a08067-8a0e-5623-abae-fe1d9176ec3e"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM ( fact_sales[units] )",
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "description": "Units on sales lines.",
+            "lineageTag": "146e1225-1e47-5a26-aa26-e45d1e63156c"
+          },
+          {
+            "name": "Discount %",
+            "expression": "DIVIDE ( [Discounts], [Gross Sales] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales",
+            "description": "Discounts as a share of gross sales.",
+            "lineageTag": "47887247-f432-5a70-b9a3-7a6d6425c38d"
+          },
+          {
+            "name": "Return Rate %",
+            "expression": "DIVIDE ( SUM ( fact_sales[return_units] ), [Units Sold] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales",
+            "description": "Returned units as a share of units sold.",
+            "lineageTag": "7bfa6c2e-f42e-5cd3-8345-1e00fb56674e"
+          },
+          {
+            "name": "Net Sales LY",
+            "expression": [
+              "VAR FirstDay = MIN ( dim_date[date] )",
+              "VAR LastDay = MAX ( dim_date[date] )",
+              "VAR DataStart = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )",
+              "RETURN",
+              "    IF (",
+              "        FirstDay - 364 >= DataStart,",
+              "        CALCULATE (",
+              "            [Net Sales],",
+              "            FILTER ( ALL ( dim_date ), dim_date[date] >= FirstDay - 364 && dim_date[date] <= LastDay - 364 )",
+              "        )",
+              "    )"
+            ],
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales",
+            "description": "Same weeks last year (364 days back, so weekdays line up). Blank when last year is not fully covered.",
+            "lineageTag": "99ae308c-e68a-5439-9458-4a613644dd47"
+          },
+          {
+            "name": "Net Sales YoY %",
+            "expression": "VAR LY = [Net Sales LY] RETURN IF ( NOT ISBLANK ( LY ), DIVIDE ( [Net Sales] - LY, LY ) )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales",
+            "description": "Change against the same weeks last year.",
+            "lineageTag": "0d94dc6f-6f69-5932-9cae-070a2ab6c957"
+          },
+          {
+            "name": "Target Net Sales",
+            "expression": "SUM ( fact_target[target_net_sales] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales execution",
+            "description": "Weekly store plan. Not split by product: ignores category and SKU filters.",
+            "lineageTag": "d373e8c7-1daa-5f1b-aa83-4c87f5c2e7d6"
+          },
+          {
+            "name": "Target Attainment %",
+            "expression": "DIVIDE ( CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_product ) ), [Target Net Sales] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Sales execution",
+            "description": "Net sales against plan, all products.",
+            "lineageTag": "870fbee4-4b9e-5fff-b8d6-9aa1ce8e213a"
+          },
+          {
+            "name": "Variance to Target",
+            "expression": "CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_product ) ) - [Target Net Sales]",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Sales execution",
+            "description": "Net sales less plan, all products.",
+            "lineageTag": "95ae01ce-c28d-5e03-b2e3-c023b07a167b"
+          },
+          {
+            "name": "Stores Below 95% of Target",
+            "expression": "COUNTROWS ( FILTER ( VALUES ( dim_store[store_id] ), [Target Attainment %] < 0.95 ) ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "Sales execution",
+            "description": "Stores under 95% attainment in the period.",
+            "lineageTag": "043c996e-513b-5ec3-a68a-f630451163b9"
+          },
+          {
+            "name": "COGS",
+            "expression": "SUM ( fact_sales[cogs] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Profitability",
+            "description": "Cost of units sold. Returned goods are written off, so their cost stays in.",
+            "lineageTag": "5c9685c9-0c49-5202-ae8b-e1d8f99ddd79"
+          },
+          {
+            "name": "Gross Profit",
+            "expression": "[Net Sales] - [COGS]",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Profitability",
+            "description": "Net sales less cost of goods sold.",
+            "lineageTag": "093481d7-4f81-57cf-a82c-426528e84a39"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": "DIVIDE ( [Gross Profit], [Net Sales] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Profitability",
+            "description": "Gross profit as a share of net sales.",
+            "lineageTag": "efb999cc-d1f9-5288-b3e0-ec8024a2c651"
+          },
+          {
+            "name": "GMROI",
+            "expression": "DIVIDE ( [Gross Profit] * DIVIDE ( 364, [Days in Period] ), [Average Inventory Value] )",
+            "formatString": "0.0\"x\"",
+            "displayFolder": "Profitability",
+            "description": "Annualised gross profit per rupee held in stock.",
+            "lineageTag": "ac20e534-7e76-50a1-8d03-4cab58e7fd59"
+          },
+          {
+            "name": "Days in Period",
+            "expression": "COUNTROWS ( dim_date )",
+            "formatString": "#,0",
+            "displayFolder": "Inventory",
+            "description": "Days in the current date selection.",
+            "lineageTag": "867a8d17-44e4-56aa-b462-959f8f000bd6"
+          },
+          {
+            "name": "Closing Inventory Value",
+            "expression": [
+              "VAR LastSnapshot = CALCULATE ( MAX ( fact_inventory[snapshot_date] ), REMOVEFILTERS ( dim_product ), REMOVEFILTERS ( dim_territory ) )",
+              "RETURN",
+              "    CALCULATE ( SUM ( fact_inventory[inventory_value] ), fact_inventory[snapshot_date] = LastSnapshot )"
+            ],
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Inventory",
+            "description": "Stock at cost on the last weekly snapshot in the period. Never summed across weeks.",
+            "lineageTag": "5095020c-27d2-5baa-b763-b0bf2050b3ec"
+          },
+          {
+            "name": "Average Inventory Value",
+            "expression": "AVERAGEX ( VALUES ( dim_date[week_start] ), CALCULATE ( SUM ( fact_inventory[inventory_value] ) ) )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "Inventory",
+            "description": "Mean of the weekly snapshots, at cost.",
+            "lineageTag": "3b1979c9-7156-50c5-871a-bf50d30f9d7c"
+          },
+          {
+            "name": "Inventory Days",
+            "expression": "DIVIDE ( [Average Inventory Value] * [Days in Period], [COGS] )",
+            "formatString": "#,0.0",
+            "displayFolder": "Inventory",
+            "description": "Days of sales held in stock: average inventory / daily COGS.",
+            "lineageTag": "abf6c611-52b9-5572-854f-903afd9d0ccf"
+          },
+          {
+            "name": "Stock Turnover",
+            "expression": "DIVIDE ( [COGS] * DIVIDE ( 364, [Days in Period] ), [Average Inventory Value] )",
+            "formatString": "0.0\"x\"",
+            "displayFolder": "Inventory",
+            "description": "Annualised COGS / average inventory.",
+            "lineageTag": "16e47fb2-e888-517a-8a9f-85eeb2e8d94c"
+          },
+          {
+            "name": "On-shelf Availability %",
+            "expression": "1 - DIVIDE ( SUM ( fact_inventory[days_out_of_stock] ), COUNTROWS ( fact_inventory ) * 7 )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Inventory",
+            "description": "Share of SKU-territory days that ended with stock on hand.",
+            "lineageTag": "e79ae18d-e43d-5493-875a-ac635e5d10e7"
+          },
+          {
+            "name": "SKUs Tracked",
+            "expression": "COUNTROWS ( sku_risk )",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "SKU-territory pairs in the latest snapshot.",
+            "lineageTag": "674c0087-e1e4-54ff-9007-252af1122a90"
+          },
+          {
+            "name": "Flagged SKUs",
+            "expression": "CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] <> \"Healthy\" ) ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "Pairs with any flag.",
+            "lineageTag": "ab315700-398b-54cf-82ca-1af7ddb204e2"
+          },
+          {
+            "name": "Stockout SKUs",
+            "expression": "CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] IN { \"Stockout\", \"Stockout risk\" } ) ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "Out of stock, or will run out before the next delivery.",
+            "lineageTag": "db748b14-643f-5391-86f0-bb411050f4c8"
+          },
+          {
+            "name": "Overstock SKUs",
+            "expression": "CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] = \"Overstock\" ) ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "More than 90 days of cover.",
+            "lineageTag": "2080172d-c939-575d-905b-8ec6230f3eef"
+          },
+          {
+            "name": "Outlier SKUs",
+            "expression": "CALCULATE ( COUNTROWS ( sku_risk ), KEEPFILTERS ( sku_risk[status] = \"Outlier\" ) ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "Recent demand shock, or unusual discount, margin or returns.",
+            "lineageTag": "09b5fdbe-ee15-59a2-9832-94a80220dda6"
+          },
+          {
+            "name": "Value at Risk",
+            "expression": "SUM ( sku_risk[value_at_risk] )",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "SKU risk",
+            "description": "Sales likely lost before restock, or cost of stock above 90 days of cover.",
+            "lineageTag": "2332ebb4-e5a8-55af-879b-b38677b935b9"
+          },
+          {
+            "name": "Sales at Risk",
+            "expression": "CALCULATE ( [Value at Risk], KEEPFILTERS ( sku_risk[status] IN { \"Stockout\", \"Stockout risk\" } ) ) + 0",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "SKU risk",
+            "description": "Expected lost sales before the next delivery.",
+            "lineageTag": "2ccd1f6b-3f46-5b99-870e-9f511663a870"
+          },
+          {
+            "name": "Excess Stock Value",
+            "expression": "CALCULATE ( [Value at Risk], KEEPFILTERS ( sku_risk[status] = \"Overstock\" ) ) + 0",
+            "formatString": "\"₹\"#,0;-\"₹\"#,0;\"₹\"0",
+            "displayFolder": "SKU risk",
+            "description": "Cost of units above 90 days of cover.",
+            "lineageTag": "ac181f72-67a7-58c2-9adf-b06f0a29fd0a"
+          },
+          {
+            "name": "Weekly Outliers",
+            "expression": "COUNTROWS ( sku_anomalies ) + 0",
+            "formatString": "#,0",
+            "displayFolder": "SKU risk",
+            "description": "SKU-weeks where units sold were far from expectation.",
+            "lineageTag": "d7cc5609-e5c1-5690-aae8-4d715b9c707e"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "0621d223-92e5-5ee0-9ea7-3b70f2858eac",
+        "fromTable": "fact_sales",
+        "fromColumn": "order_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "f8335c6d-f2fd-54c6-acd4-f494aa9b2d58",
+        "fromTable": "fact_sales",
+        "fromColumn": "sku_id",
+        "toTable": "dim_product",
+        "toColumn": "sku_id"
+      },
+      {
+        "name": "fdf594af-0d0c-5659-85c3-6115c8e401da",
+        "fromTable": "fact_sales",
+        "fromColumn": "store_id",
+        "toTable": "dim_store",
+        "toColumn": "store_id"
+      },
+      {
+        "name": "b351d96a-9df7-5cd7-9dd4-de9c1a61828f",
+        "fromTable": "fact_sales",
+        "fromColumn": "territory_id",
+        "toTable": "dim_territory",
+        "toColumn": "territory_id"
+      },
+      {
+        "name": "fb1bd331-d874-58f1-8f74-60b6718c47a5",
+        "fromTable": "fact_inventory",
+        "fromColumn": "snapshot_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "c583f970-f3eb-5973-a709-6bcedcf47380",
+        "fromTable": "fact_inventory",
+        "fromColumn": "sku_id",
+        "toTable": "dim_product",
+        "toColumn": "sku_id"
+      },
+      {
+        "name": "3f3f456f-73a5-5cc4-89a8-a846302bbf3e",
+        "fromTable": "fact_inventory",
+        "fromColumn": "territory_id",
+        "toTable": "dim_territory",
+        "toColumn": "territory_id"
+      },
+      {
+        "name": "76e78d1e-6d28-53e3-be4f-c7eeb13d6620",
+        "fromTable": "fact_target",
+        "fromColumn": "week_start",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "47da9f50-57af-5825-94f6-c7d316b19157",
+        "fromTable": "fact_target",
+        "fromColumn": "store_id",
+        "toTable": "dim_store",
+        "toColumn": "store_id"
+      },
+      {
+        "name": "8d0c83d5-9901-5025-b71d-74e261a3bf80",
+        "fromTable": "fact_target",
+        "fromColumn": "territory_id",
+        "toTable": "dim_territory",
+        "toColumn": "territory_id"
+      },
+      {
+        "name": "67b1de57-f2c1-5d40-80f2-50aa56f77d7f",
+        "fromTable": "sku_risk",
+        "fromColumn": "sku_id",
+        "toTable": "dim_product",
+        "toColumn": "sku_id"
+      },
+      {
+        "name": "5c65c03b-9b30-58c7-9a3b-9b9ce54247cf",
+        "fromTable": "sku_risk",
+        "fromColumn": "territory_id",
+        "toTable": "dim_territory",
+        "toColumn": "territory_id"
+      },
+      {
+        "name": "86dcb518-8926-539f-98e1-a4edcb3bf099",
+        "fromTable": "sku_anomalies",
+        "fromColumn": "week_start",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "822957e3-1cec-584a-af44-f8eb18f94698",
+        "fromTable": "sku_anomalies",
+        "fromColumn": "sku_id",
+        "toTable": "dim_product",
+        "toColumn": "sku_id"
+      },
+      {
+        "name": "40eadf8f-c945-58f8-8b36-b9b48a30e8dc",
+        "fromTable": "sku_anomalies",
+        "fromColumn": "territory_id",
+        "toTable": "dim_territory",
+        "toColumn": "territory_id"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "c7ade56c-a99d-59f9-8463-00d9013d8b16",
+        "description": "Folder that holds the CSV files from data/processed. Must end with a backslash.",
+        "expression": "\"C:\\retail-performance-dashboard\\data\\processed\\\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
